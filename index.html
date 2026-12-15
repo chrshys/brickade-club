@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brickade Club · Free games for two</title>
+<title>Brickade Club · Free handheld games</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:1150px;padding:4vw;color:#112e27;background:#fff6df;font:18px/1.45 system-ui}
 header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid;padding:16px 0;gap:20px}
@@ -8,12 +8,18 @@ b,a,small{font:bold 15px monospace;letter-spacing:.04em;text-transform:uppercase
 h1{font-size:clamp(44px,7vw,90px);line-height:.98;letter-spacing:-.065em;margin:58px 0 20px}h2{font-size:32px;letter-spacing:-.04em;margin:12px 0 0}
 section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px;margin:42px 0}
 article{border:2px solid;padding:18px;box-shadow:4px 4px}canvas{width:100%;image-rendering:pixelated;margin-bottom:18px}article p{min-height:54px;margin-top:6px}article a{display:block;text-align:center;background:#112e27;color:#fff6df;padding:14px;text-decoration:none}article a:hover{background:#ae3917}footer{border-top:2px solid;border-bottom:none;flex-wrap:wrap}
+article{display:flex;flex-direction:column}article img{width:100%;margin-bottom:18px}article p{flex:1}h3{font-size:26px;letter-spacing:-.04em;margin:32px 0 -22px}article a+a{background:transparent;color:inherit;font-size:13px;margin:6px 0 -8px}article a+a:hover{color:white}
 </style>
 <header><b>✚ Brickade Club</b><a href="https://github.com/chrshys/brickade-club/issues/new">Suggest a game ↗</a></header>
-<h1>One Brick.<br>Two players.</h1>
-<p>Pick a free game. Take a turn. Pass the handheld.</p>
-<section id="games" aria-live="polite">Loading games…</section>
-<footer><span>On the Brick, open Club, choose a game and press A to install.</span><a href="https://github.com/chrshys/brickade-club">Browse the rules ↗</a></footer>
+<h1>Free games for<br>your Brick.</h1>
+<p>Open Club on your Brick to install over Wi-Fi. Play offline whenever you like.</p>
+<h3>Arcade collection</h3><section><article><img src="native/breakwater.jpg" width="960" height="400" style="height:auto" alt=""><small>River racer / 1 player</small><h2>Breakwater</h2><p>Race through the rapids. Catch wakes and boost through rocks before your fuel runs out.</p>
+<a href="native/breakwater-69f4e6aa50a626ae.brick" download>Brick build · 1.6 MB ↓</a><a href="https://github.com/chrshys/brickade-club/blob/main/native/breakwater.c">Game source ↗</a></article>
+<article><img src="native/blackout.jpg" width="960" height="400" style="height:auto" alt=""><small>Logic puzzle / 1 player</small><h2>Blackout</h2><p>Rotate power lines to bring 18 neighbourhoods back to life. Can you match par?</p>
+<a href="native/blackout-8569f44cf1e2b939.brick" download>Brick build · 1.6 MB ↓</a><a href="https://github.com/chrshys/brickade-club/blob/main/native/blackout.c">Game source ↗</a></article>
+<article><img src="native/deadair.jpg" width="960" height="400" style="height:auto" alt=""><small>Survival / 1 player</small><h2>Dead Air</h2><p>Keep a maintenance robot alive for five minutes as the station fails around you.</p>
+<a href="native/deadair-16ec714447b79c99.brick" download>Brick build · 1.6 MB ↓</a><a href="https://github.com/chrshys/brickade-club/blob/main/native/deadair.c">Game source ↗</a></article></section><h3>Pass and play</h3><section id="games" aria-live="polite">Loading games…</section>
+<footer><span>On the Brick, open Club, choose a game and press A to install.</span><a href="https://github.com/chrshys/brickade-club">View the source ↗</a></footer>
 <script>
 const games=document.querySelector('section')
 fetch('catalog.txt').then(r=>r.text()).then(data=>{

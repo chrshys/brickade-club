@@ -1,0 +1,6 @@
+native breakwater 69f4e6aa50a626ae93a4744b24f7680e44518dc3605081754f78a606bbafce43
+native blackout 8569f44cf1e2b93942d96b742d6058e101aa082197c0de0aab6b089baedafc8a
+native deadair 16ec714447b79c99b284e0c01c907328ab08d327f3f7c2c8ab2cb0895c432128
+eb4e4a2ddbf110f6 {"title":"TRIPWIRE","mode":"avoid","size":4,"goal":3}
+11c30e5df7d11269 {"title":"FOURFALL","mode":"drop","size":6,"goal":4}
+ceff80e3f6549c01 {"title":"CROSSCUT","mode":"line","size":5,"goal":4}
