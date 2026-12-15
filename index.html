@@ -21,7 +21,7 @@ article{display:flex;flex-direction:column}article img{width:100%;margin-bottom:
 <a href="native/deadair-16ec714447b79c99.brick" download>Brick build · 1.6 MB ↓</a><a href="https://github.com/chrshys/brickade-club/blob/main/native/deadair.c">Game source ↗</a></article></section><h3>Pass and play</h3><section id="games" aria-live="polite">Loading games…</section>
 <footer><span>On the Brick, open Club, choose a game and press A to install.</span><a href="https://github.com/chrshys/brickade-club">View the source ↗</a></footer>
 <script>
-const games=document.querySelector('section')
+const games=document.querySelector('#games')
 fetch('catalog.txt').then(r=>r.text()).then(data=>{
  games.replaceChildren()
  for(const line of data.trim().split('\n')){
