@@ -1,0 +1,3 @@
+eb4e4a2ddbf110f6 {"title":"TRIPWIRE","mode":"avoid","size":4,"goal":3}
+11c30e5df7d11269 {"title":"FOURFALL","mode":"drop","size":6,"goal":4}
+ceff80e3f6549c01 {"title":"CROSSCUT","mode":"line","size":5,"goal":4}

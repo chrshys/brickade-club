@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brickade Club · Free games for two</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1150px;padding:4vw;color:#112e27;background:#fff6df;font:18px/1.45 system-ui}
+header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid;padding:16px 0;gap:20px}
+b,a,small{font:bold 15px monospace;letter-spacing:.04em;text-transform:uppercase}a{color:inherit;text-underline-offset:5px}
+h1{font-size:clamp(44px,7vw,90px);line-height:.98;letter-spacing:-.065em;margin:58px 0 20px}h2{font-size:32px;letter-spacing:-.04em;margin:12px 0 0}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px;margin:42px 0}
+article{border:2px solid;padding:18px;box-shadow:4px 4px}canvas{width:100%;image-rendering:pixelated;margin-bottom:18px}article p{min-height:54px;margin-top:6px}article a{display:block;text-align:center;background:#112e27;color:#fff6df;padding:14px;text-decoration:none}article a:hover{background:#ae3917}footer{border-top:2px solid;border-bottom:none;flex-wrap:wrap}
+</style>
+<header><b>✚ Brickade Club</b><a href="https://github.com/chrshys/brickade-club/issues/new">Suggest a game ↗</a></header>
+<h1>One Brick.<br>Two players.</h1>
+<p>Pick a free game. Take a turn. Pass the handheld.</p>
+<section id="games" aria-live="polite">Loading games…</section>
+<footer><span>On the Brick, open Club, choose a game and press A to install.</span><a href="https://github.com/chrshys/brickade-club">Browse the rules ↗</a></footer>
+<script>
+const games=document.querySelector('section')
+fetch('catalog.txt').then(r=>r.text()).then(data=>{
+ games.replaceChildren()
+ for(const line of data.trim().split('\n')){
+ const id=line.slice(0,16),{title,mode,size,goal}=JSON.parse(line.slice(17))
+ if(!/^[0-9a-f]{16}$/.test(id))continue
+ const card=document.createElement('article')
+ games.append(card)
+ function add(tag,text){const e=document.createElement(tag);e.textContent=text;card.append(e);return e}
+ const c=add('canvas','');c.width=144;c.height=88;c.setAttribute('aria-hidden','true')
+ const ctx=c.getContext('2d');ctx.fillStyle={drop:'#174977',avoid:'#9d3123',line:'#07554a'}[mode];ctx.fillRect(0,0,144,88)
+ const s=Math.floor(74/size)
+ for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+ const on=mode==='drop'?j>=size-1-i%3:mode==='avoid'?i===j||i+j===size-1:i===j||i===2
+ ctx.fillStyle=on?((i+j)%3?'#ffbf47':'#fff3d1'):'#ffffff38'
+ ctx.fillRect(72-size*s/2+i*s,44-size*s/2+j*s,s-2,s-2)}
+ add('small',size+' × '+size+'  /  2 players');add('h2',title)
+ add('p',({drop:'Drop pieces to connect ',avoid:'Avoid making a line of ',line:'Connect '})[mode]+goal+(mode==='avoid'?'. The first line loses.':' in a row to win.'))
+ const a=add('a','Download rules ↓');a.href='games/'+id+'.json';a.download=title+'.json'
+ }}).catch(()=>games.textContent='Could not load the catalog. Please refresh.')
+</script></html>
